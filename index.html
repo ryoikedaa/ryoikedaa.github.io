@@ -207,13 +207,12 @@
 
         <div class="project">
             <div class="project-head">
-                <span class="project-title">deterministic failure replay</span>
-                <span class="project-stack">Go, Python, GitHub Actions</span>
+                <span class="project-title">Deterministic Failure Replay for a Paxos Key-Value Store</span>
+                <span class="project-stack">Go · Python · GitHub Actions</span>
             </div>
-            <p class="project-result">Replayed 12 Paxos fault scenarios. The fix held on 120 of 120 runs.</p>
-            <p class="project-line">A Go CLI replays dropped replies and duplicate requests against a Paxos key-value store.</p>
-            <p class="project-line">GitHub Actions runs each saved trace ten times on a buggy build and on the fix. The buggy build fails as expected. The fix passes all 120 paired replays.</p>
-            <p class="project-line">LLM-written regression tests, checked in Python against a rule-based baseline on the same bug reports, caught 14 of 20 held-out bugs. The baseline caught 8 of 20.</p>
+            <p class="project-result">Twelve traces, ten repeats each: 120/120 paired replays.</p>
+            <p class="project-line">An in-process simulator replays a JSON schedule against three Paxos replicas and checks the key-value log.</p>
+            <p class="project-line"><a href="https://github.com/ryoikedaa/paxos-replay" target="_blank">Paxos key-value replay simulator</a></p>
         </div>
 
         <div class="project">
