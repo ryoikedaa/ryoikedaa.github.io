@@ -53,6 +53,41 @@
 
         nav .sep { color: #aaa; }
 
+        .thoughts {
+            display: flex;
+            gap: 10px;
+            align-items: baseline;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .thoughts button {
+            font: inherit;
+            font-size: 13px;
+            background: none;
+            border: none;
+            padding: 0;
+            color: #1a1a1a;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            cursor: pointer;
+        }
+
+        .thoughts button:hover { color: #888; }
+
+        .thoughts button.active {
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .thoughts .sep { color: #aaa; }
+
+        .thought-date {
+            font-size: 12px;
+            color: #aaa;
+            margin-bottom: 14px;
+        }
+
         header { margin-bottom: 40px; }
 
         header h1 {
@@ -170,9 +205,22 @@
     </section>
 
     <!-- WRITING -->
+    <!-- Another thought: copy a button and a .thought block, and give them the same data-thought name. -->
     <section data-tab="writing" class="section">
         <div class="section-label">writing</div>
-        <p>Still yet to jot thoughts down.</p>
+        <div class="thoughts">
+            <button type="button" data-thought="proof">proof</button>
+        </div>
+        <div class="thought" data-thought="proof">
+            <div class="thought-date">Dec 13, 2026</div>
+            <p>Claude proved the Riemann hypothesis.</p>
+            <p>I keep reading that and waiting for it to feel like news I understand. A problem sat open since 1859. Long and famous enough to become the Mount Rushmore of mathematical mysteries. Then a Claude prompter solved the so-called "impossible," and the rest of us simply found out and there is nothing more to be done. The world used to change through intuition and immense grit. It doesn't wait for that anymore.</p>
+            <p>The proof is written elegantly and perfectly. It was written, and a computer could check every step. The hypothesis is true. I'm glad.</p>
+            <p>But the pivotal difference is the order. You used to have to understand something before you were allowed to have certainty.</p>
+            <p>This time the certainty came first. The reason exists, somewhere, in a form a computing machine can read. Most of the people who care about it simply just accept that the work is done. The fact is finished. The understanding comes after.</p>
+            <p>I decided to study math because I like when something becomes clear in my own head. That used to be the way the world learned. Now it can be skipped. A truth can show up in the middle of an ordinary week, already done, and everyone who would have lived next to the question is just nearby when it ends.</p>
+            <p>If the hardest question in mathematics can be solved instantly, is it even worth solving hard problems anymore?</p>
+        </div>
     </section>
 
     <script>
@@ -197,6 +245,15 @@
         }
         window.addEventListener("hashchange", showTab);
         showTab();
+
+        const thoughtButtons = document.querySelectorAll(".thoughts button");
+        const thoughtPanels = document.querySelectorAll(".thought");
+        function showThought(id) {
+            thoughtButtons.forEach(b => b.classList.toggle("active", b.dataset.thought === id));
+            thoughtPanels.forEach(p => { p.hidden = p.dataset.thought !== id; });
+        }
+        thoughtButtons.forEach(b => b.addEventListener("click", () => showThought(b.dataset.thought)));
+        showThought("proof");
     </script>
 
 </body>
