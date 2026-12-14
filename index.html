@@ -209,15 +209,14 @@
     <section data-tab="writing" class="section">
         <div class="section-label">writing</div>
         <div class="thoughts">
-            <button type="button" data-thought="proof">proof</button>
+            <button type="button" data-thought="riemann">riemann hypothesis</button>
         </div>
-        <div class="thought" data-thought="proof">
+        <div class="thought" data-thought="riemann">
             <div class="thought-date">Dec 13, 2026</div>
             <p>Claude proved the Riemann hypothesis.</p>
-            <p>I keep reading that and waiting for it to feel like news I understand. A problem sat open since 1859. Long and famous enough to become the Mount Rushmore of mathematical mysteries. Then a Claude prompter solved the so-called "impossible," and the rest of us simply found out and there is nothing more to be done. The world used to change through intuition and immense grit. It doesn't wait for that anymore.</p>
-            <p>The proof is written elegantly and perfectly. It was written, and a computer could check every step. The hypothesis is true. I'm glad.</p>
-            <p>But the pivotal difference is the order. You used to have to understand something before you were allowed to have certainty.</p>
-            <p>This time the certainty came first. The reason exists, somewhere, in a form a computing machine can read. Most of the people who care about it simply just accept that the work is done. The fact is finished. The understanding comes after.</p>
+            <p>I keep reading that and waiting for it to feel like news I understand. The problem sat open since 1859, long and famous enough to become the Mount Rushmore of mathematical mysteries. Then a prompt to Claude solved the so-called "impossible," and the rest of us simply found out. There was nothing left to do. The world used to change through intuition and immense grit. It doesn't wait for that anymore.</p>
+            <p>The proof is elegant, and a computer could check every step. The hypothesis is true. I'm glad.</p>
+            <p>The difference is the order. You used to have to understand something before you were allowed to be certain of it. This time the certainty came first. The reason exists somewhere, in a form a machine can read, and most of the people who care about it accept that the work is done. The fact is finished. The understanding comes after.</p>
             <p>I decided to study math because I like when something becomes clear in my own head. That used to be the way the world learned. Now it can be skipped. A truth can show up in the middle of an ordinary week, already done, and everyone who would have lived next to the question is just nearby when it ends.</p>
             <p>If the hardest question in mathematics can be solved instantly, is it even worth solving hard problems anymore?</p>
         </div>
@@ -253,7 +252,7 @@
             thoughtPanels.forEach(p => { p.hidden = p.dataset.thought !== id; });
         }
         thoughtButtons.forEach(b => b.addEventListener("click", () => showThought(b.dataset.thought)));
-        showThought("proof");
+        showThought("riemann");
     </script>
 
 </body>
