@@ -85,7 +85,37 @@
         .thought-date {
             font-size: 12px;
             color: #aaa;
-            margin-bottom: 14px;
+        }
+
+        .project { margin-bottom: 28px; }
+        .project:last-child { margin-bottom: 0; }
+
+        .project-head {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 14px;
+            align-items: baseline;
+        }
+
+        .project-title {
+            font-weight: bold;
+        }
+
+        .project-stack {
+            font-size: 12px;
+            color: #aaa;
+        }
+
+        .project-result {
+            font-size: 15px;
+            color: #1a1a1a;
+            margin: 6px 0 0;
+        }
+
+        .project-line {
+            font-size: 13px;
+            color: #666;
+            margin: 2px 0 0;
         }
 
         header { margin-bottom: 40px; }
@@ -119,28 +149,15 @@
 
         a:hover { color: #888; }
 
-        .edu-block { margin-bottom: 20px; }
         .edu-school { font-weight: bold; font-size: 15px; }
         .edu-detail { font-size: 13px; color: #666; margin-top: 2px; }
 
-        .coursework { margin-top: 14px; font-size: 13px; }
-
-        .coursework-label {
-            color: #999;
-            font-size: 11px;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            margin-bottom: 6px;
-            margin-top: 12px;
+        .course-line {
+            margin: 10px 0 0;
+            font-size: 13px;
+            color: #888;
+            line-height: 1.6;
         }
-
-        .course-list {
-            list-style: none;
-            padding: 0;
-            color: #444;
-        }
-
-        .course-list li::before { content: "— "; color: #bbb; }
 
         .contact {
             font-size: 12px;
@@ -171,36 +188,54 @@
     <!-- ABOUT -->
     <section data-tab="about" class="section">
         <div class="section-label">about</div>
-        <p>I study math and computer science at the University of Michigan, and most of what I do is driven by curiosity. I like figuring out how things work and thinking about how technology can solve problems that matter to real people.</p>
-
-        <p>Outside of class, I lead external partnerships at <a href="https://www.michigandataconsulting.org/" target="_blank">Michigan Data Consulting</a>.</p>
-
-        <p>I'm always trying to get better at C++ and writing software, and I'm also a Japanese-English bilingual.</p>
-
+        <p>Most of what I do is driven by curiosity. I like figuring out how things work and thinking about how technology can solve problems that matter to real people.</p>
+        <p>Outside of class, I lead external partnerships at <a href="https://www.michigandataconsulting.org/" target="_blank">Michigan Data Consulting</a>. I'm always trying to get better at C++ and writing software, and I'm a Japanese-English bilingual.</p>
         <p>Reach out at ryoikeda [at] umich [dot] edu.</p>
     </section>
 
     <!-- EDUCATION -->
     <section data-tab="about" class="section">
         <div class="section-label">education</div>
+        <div class="edu-school">University of Michigan</div>
+        <div class="edu-detail">B.S. Mathematics and Computer Science · May 2028</div>
+        <p class="course-line">Data Structures &amp; Algorithms · Object-Oriented Programming · Graduate Probability Theory · Distributed Systems · Computer Organization · Real Analysis · Proof-Based Linear Algebra · Discrete Mathematics · Honors Calculus Sequence</p>
+    </section>
 
-        <div class="edu-block">
-            <div class="edu-school">University of Michigan</div>
-            <div class="edu-detail">B.S. Mathematics and Computer Science · May 2028</div>
-            <div class="coursework">
-                <div class="coursework-label">Coursework</div>
-                <ul class="course-list">
-                    <li>Data Structures & Algorithms</li>
-                    <li>Object-Oriented Programming</li>
-                    <li>Graduate Probability Theory</li>
-                    <li>Distributed Systems</li>
-                    <li>Computer Organization</li>
-                    <li>Real Analysis</li>
-                    <li>Proof-Based Linear Algebra</li>
-                    <li>Discrete Mathematics</li>
-                    <li>Honors Calculus Sequence</li>
-                </ul>
+    <!-- PROJECTS -->
+    <section data-tab="about" class="section">
+        <div class="section-label">projects</div>
+
+        <div class="project">
+            <div class="project-head">
+                <span class="project-title">deterministic failure replay</span>
+                <span class="project-stack">Go, Python, GitHub Actions</span>
             </div>
+            <p class="project-result">Replayed 12 Paxos fault scenarios. The fix held on 120 of 120 runs.</p>
+            <p class="project-line">A Go CLI replays dropped replies and duplicate requests against a Paxos key-value store.</p>
+            <p class="project-line">GitHub Actions runs each saved trace ten times on a buggy build and on the fix. The buggy build fails as expected. The fix passes all 120 paired replays.</p>
+            <p class="project-line">LLM-written regression tests, checked in Python against a rule-based baseline on the same bug reports, caught 14 of 20 held-out bugs. The baseline caught 8 of 20.</p>
+        </div>
+
+        <div class="project">
+            <div class="project-head">
+                <span class="project-title">relational query engine</span>
+                <span class="project-stack">C++20, CMake, SQLite</span>
+            </div>
+            <p class="project-result">Hash joins ran in 9 ms instead of 140 ms, checked against SQLite.</p>
+            <p class="project-line">A C++20 engine with scans, filters, projections, and interchangeable hash and nested-loop equijoins.</p>
+            <p class="project-line">Row contents and duplicate counts matched SQLite across 24 workloads, including unmatched keys and many-to-many joins.</p>
+            <p class="project-line">Median of 20 release-build runs on two 10,000-row tables, same inputs and compiler settings, including hash-table construction.</p>
+        </div>
+
+        <div class="project">
+            <div class="project-head">
+                <span class="project-title">replay-safe event ingestion</span>
+                <span class="project-stack">Python, PostgreSQL, Docker</span>
+            </div>
+            <p class="project-result">After a crash past commit, replaying 25,000 events left the daily totals unchanged.</p>
+            <p class="project-line">Batches ad events into PostgreSQL, deduplicates on event ID, and updates daily rollups only for newly inserted rows in the same transaction.</p>
+            <p class="project-line">Ingested 250,000 synthetic events at 5,000 per second, with 4 workers and batches of 500. Daily totals matched the source, including late events kept on their own dates.</p>
+            <p class="project-line">A worker was killed after the database commit and before acknowledgement. The replay matched an independent count of unique source events, with zero discrepancies.</p>
         </div>
     </section>
 
@@ -210,15 +245,15 @@
         <div class="section-label">writing</div>
         <div class="thoughts">
             <button type="button" data-thought="riemann">riemann hypothesis</button>
+            <span class="thought-date">12/13/2026</span>
         </div>
-        <div class="thought" data-thought="riemann">
-            <div class="thought-date">Dec 13, 2026</div>
-            <p>Claude proved the Riemann hypothesis.</p>
-            <p>I keep reading that and waiting for it to feel like news I understand. The problem sat open since 1859, long and famous enough to become the Mount Rushmore of mathematical mysteries. Then a prompt to Claude solved the so-called "impossible," and the rest of us simply found out. There was nothing left to do. The world used to change through intuition and immense grit. It doesn't wait for that anymore.</p>
+        <div class="thought" data-thought="riemann" hidden>
+            <p>Levent Alpöge, working with Claude, announced a proof of the Riemann hypothesis. A computer checked it. I keep reading that and waiting for it to feel like news I understand.</p>
+            <p>The problem sat open since 1859, long and famous enough to become the Mount Rushmore of mathematical mysteries. The rest of us simply found out. There was nothing left to do. The world used to change through intuition and immense grit. It doesn't wait for that anymore.</p>
             <p>The proof is elegant, and a computer could check every step. The hypothesis is true. I'm glad.</p>
             <p>The difference is the order. You used to have to understand something before you were allowed to be certain of it. This time the certainty came first. The reason exists somewhere, in a form a machine can read, and most of the people who care about it accept that the work is done. The fact is finished. The understanding comes after.</p>
             <p>I decided to study math because I like when something becomes clear in my own head. That used to be the way the world learned. Now it can be skipped. A truth can show up in the middle of an ordinary week, already done, and everyone who would have lived next to the question is just nearby when it ends.</p>
-            <p>If the hardest question in mathematics can be solved instantly, is it even worth solving hard problems anymore?</p>
+            <p>I still want to know what it feels like to understand the proof. I wonder how much of that feeling comes from having spent time with the question before I knew the answer.</p>
         </div>
     </section>
 
@@ -248,11 +283,11 @@
         const thoughtButtons = document.querySelectorAll(".thoughts button");
         const thoughtPanels = document.querySelectorAll(".thought");
         function showThought(id) {
-            thoughtButtons.forEach(b => b.classList.toggle("active", b.dataset.thought === id));
-            thoughtPanels.forEach(p => { p.hidden = p.dataset.thought !== id; });
+            const open = [...thoughtButtons].some(b => b.classList.contains("active") && b.dataset.thought === id);
+            thoughtButtons.forEach(b => b.classList.toggle("active", !open && b.dataset.thought === id));
+            thoughtPanels.forEach(p => { p.hidden = open || p.dataset.thought !== id; });
         }
         thoughtButtons.forEach(b => b.addEventListener("click", () => showThought(b.dataset.thought)));
-        showThought("riemann");
     </script>
 
 </body>
