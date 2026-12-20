@@ -283,17 +283,6 @@
             <p class="project-line">Local synthetic-load medians from five trials per queue.</p>
             <p class="project-line"><a href="https://github.com/ryoikedaa/query-serving-under-load" target="_blank">Query Serving Under Load on GitHub</a> · <a href="https://github.com/ryoikedaa/query-serving-under-load/blob/master/results/overload_summary.txt" target="_blank">benchmark results</a></p>
         </div>
-
-        <div class="project">
-            <div class="project-head">
-                <span class="project-title">replay-safe event ingestion</span>
-                <span class="project-stack">Python, PostgreSQL, Docker</span>
-            </div>
-            <p class="project-result">After a crash past commit, replaying 25,000 events left the daily totals unchanged.</p>
-            <p class="project-line">Batches ad events into PostgreSQL, deduplicates on event ID, and updates daily rollups only for newly inserted rows in the same transaction.</p>
-            <p class="project-line">Ingested 250,000 synthetic events at 5,000 per second, with 4 workers and batches of 500. Daily totals matched the source, including late events kept on their own dates.</p>
-            <p class="project-line">A worker was killed after the database commit and before acknowledgement. The replay matched an independent count of unique source events, with zero discrepancies.</p>
-        </div>
     </section>
 
     <!-- WRITING -->
