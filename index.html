@@ -17,7 +17,7 @@
             font-family: 'Courier New', Courier, monospace;
             font-size: 15px;
             line-height: 1.7;
-            max-width: 680px;
+            max-width: 720px;
             margin: 0 auto;
             padding: 60px 30px 100px 30px;
         }
@@ -152,11 +152,31 @@
         .edu-school { font-weight: bold; font-size: 15px; }
         .edu-detail { font-size: 13px; color: #666; margin-top: 2px; }
 
-        .course-line {
-            margin: 10px 0 0;
-            font-size: 13px;
-            color: #888;
-            line-height: 1.6;
+        .course-lists {
+            display: grid;
+            grid-template-columns: 1.08fr 0.92fr;
+            gap: 12px 24px;
+            margin-top: 12px;
+        }
+
+        .course-group {
+            font-size: 11px;
+            color: #999;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .course-lists ul {
+            list-style: none;
+            padding: 0;
+            font-size: 12px;
+            color: #777;
+            line-height: 1.45;
+        }
+
+        @media (max-width: 560px) {
+            .course-lists { grid-template-columns: 1fr; gap: 12px; }
         }
 
         .contact {
@@ -198,7 +218,33 @@
         <div class="section-label">education</div>
         <div class="edu-school">University of Michigan</div>
         <div class="edu-detail">B.S. Mathematics and Computer Science · May 2028</div>
-        <p class="course-line">Data Structures &amp; Algorithms · Operating Systems · Machine Learning · Distributed Systems · Graduate Probability Theory · Computer Organization · Real Analysis · Proof-Based Linear Algebra · Object-Oriented Programming · Discrete Mathematics · Honors Calculus Sequence</p>
+        <div class="course-lists">
+            <div>
+                <div class="course-group">eecs</div>
+                <ul>
+                    <li>EECS 545 (grad. machine learning)</li>
+                    <li>EECS 482/408 (advanced operating systems c++)</li>
+                    <li>EECS 491 (distributed systems)</li>
+                    <li>EECS 370 (computer architecture)</li>
+                    <li>EECS 281 (data structures &amp; algorithms c++)</li>
+                    <li>EECS 280 (object oriented programming c++)</li>
+                    <li>EECS 203 (discrete mathematics)</li>
+                    <li>EECS 201 (cs pragmatics)</li>
+                </ul>
+            </div>
+            <div>
+                <div class="course-group">math</div>
+                <ul>
+                    <li>MATH 525 (grad. probability theory)</li>
+                    <li>MATH 465 (combinatorics &amp; graph theory)</li>
+                    <li>MATH 451 (real analysis)</li>
+                    <li>MATH 425 (probability theory)</li>
+                    <li>MATH 289 (putnam)</li>
+                    <li>MATH 217 (proof-based linear algebra)</li>
+                    <li>MATH 285 (honors. multivariable calc)</li>
+                </ul>
+            </div>
+        </div>
     </section>
 
     <!-- PROJECTS -->
