@@ -275,6 +275,17 @@
 
         <div class="project">
             <div class="project-head">
+                <span class="project-title">Query Serving Under Load</span>
+                <span class="project-stack">C++20 · CMake · GitHub Actions</span>
+            </div>
+            <p class="project-result">25.15 ms vs. 165.86 ms short-query p99 with FIFO queue capacities of 4 and 64.</p>
+            <p class="project-line">Runs scans and joins from my relational query engine on a fixed worker pool. Under the same synthetic burst load, the smaller queue rejected 30.6% of requests versus 16.0% for the larger queue, while completing 68.8% of offered requests within their latency budgets versus 45.3%.</p>
+            <p class="project-line">Local synthetic-load medians from five trials per queue.</p>
+            <p class="project-line"><a href="https://github.com/ryoikedaa/query-serving-under-load" target="_blank">Query Serving Under Load on GitHub</a> · <a href="https://github.com/ryoikedaa/query-serving-under-load/blob/master/results/overload_summary.txt" target="_blank">benchmark results</a></p>
+        </div>
+
+        <div class="project">
+            <div class="project-head">
                 <span class="project-title">replay-safe event ingestion</span>
                 <span class="project-stack">Python, PostgreSQL, Docker</span>
             </div>
