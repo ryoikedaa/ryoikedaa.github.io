@@ -217,13 +217,14 @@
 
         <div class="project">
             <div class="project-head">
-                <span class="project-title">relational query engine</span>
-                <span class="project-stack">C++20, CMake, SQLite</span>
+                <span class="project-title">Relational Query Engine</span>
+                <span class="project-stack">C++20 · CMake · SQLite</span>
             </div>
-            <p class="project-result">Hash joins ran in 9 ms instead of 140 ms, checked against SQLite.</p>
-            <p class="project-line">A C++20 engine with scans, filters, projections, and interchangeable hash and nested-loop equijoins.</p>
-            <p class="project-line">Row contents and duplicate counts matched SQLite across 24 workloads, including unmatched keys and many-to-many joins.</p>
-            <p class="project-line">Median of 20 release-build runs on two 10,000-row tables, same inputs and compiler settings, including hash-table construction.</p>
+            <p class="project-result">73.32 ms nested-loop vs. 1.26 ms hash join on two 10,000-row tables.</p>
+            <p class="project-line">An in-memory engine that supports scans, filters, projections, and hash and nested-loop equijoins.</p>
+            <p class="project-line">Both joins were checked against SQLite across 24 workloads, comparing full rows and duplicate counts.</p>
+            <p class="project-line">Medians from 20 Release trials per algorithm, including hash-table construction.</p>
+            <p class="project-line"><a href="https://github.com/ryoikedaa/relational-query-engine" target="_blank">Relational Query Engine on GitHub</a> · <a href="https://raw.githubusercontent.com/ryoikedaa/relational-query-engine/main/results/benchmark_results.txt" target="_blank">raw benchmark results</a></p>
         </div>
 
         <div class="project">
