@@ -23,16 +23,22 @@
         }
 
         .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 1;
             display: flex;
             justify-content: space-between;
             align-items: baseline;
             flex-wrap: wrap;
             gap: 8px 20px;
-            margin-bottom: 60px;
+            margin-bottom: 44px;
+            padding: 16px 0;
+            background: #f5f4f0;
         }
 
         nav {
             display: flex;
+            flex-wrap: wrap;
             gap: 10px;
             font-size: 13px;
         }
@@ -127,7 +133,7 @@
             min-height: 28px;
         }
 
-        .section { margin-bottom: 60px; }
+        .section { margin-bottom: 60px; scroll-margin-top: 96px; }
 
         .section-label {
             font-size: 11px;
@@ -193,6 +199,10 @@
         <nav>
             <a href="#about">about</a>
             <span class="sep">·</span>
+            <a href="#education">education</a>
+            <span class="sep">·</span>
+            <a href="#projects">projects</a>
+            <span class="sep">·</span>
             <a href="#writing">writing</a>
         </nav>
         <div class="contact">
@@ -206,15 +216,17 @@
     </header>
 
     <!-- ABOUT -->
-    <section data-tab="about" class="section">
+    <section id="about" data-tab="about" class="section">
         <div class="section-label">about</div>
-        <p>Most of what I do is driven by curiosity. I like figuring out how things work and thinking about how technology can solve problems that matter to real people.</p>
-        <p>Outside of class, I lead external partnerships at <a href="https://www.michigandataconsulting.org/" target="_blank">Michigan Data Consulting</a>. I'm always trying to get better at C++ and writing software, and I'm a Japanese-English bilingual.</p>
+        <p>I study computer science and mathematics at the University of Michigan. I'm interested in distributed systems, backend infrastructure, and performance engineering.</p>
+        <p>Previously, I interned at Efficore and conducted research in machine learning and programming languages at UMich.</p>
+        <p>I lead external partnerships at <a href="https://www.michigandataconsulting.org/" target="_blank">Michigan Data Consulting</a> and teach introductory physics.</p>
+        <p>I speak Japanese and English, enjoy lifting, and have a soft spot for fishkeeping.</p>
         <p>Reach out at ryoikeda [at] umich [dot] edu.</p>
     </section>
 
     <!-- EDUCATION -->
-    <section data-tab="about" class="section">
+    <section id="education" data-tab="about" class="section">
         <div class="section-label">education</div>
         <div class="edu-school">University of Michigan</div>
         <div class="edu-detail">B.S. Mathematics and Computer Science · 2028</div>
@@ -248,7 +260,7 @@
     </section>
 
     <!-- PROJECTS -->
-    <section data-tab="about" class="section">
+    <section id="projects" data-tab="about" class="section">
         <div class="section-label">projects</div>
 
         <div class="project">
@@ -316,15 +328,46 @@
 
         typeName();
 
-        const tabs = ["about", "writing"];
-        function showTab() {
-            const hash = location.hash.slice(1);
-            const tab = tabs.includes(hash) ? hash : "about";
-            document.querySelectorAll("[data-tab]").forEach(s => s.hidden = s.dataset.tab !== tab);
-            document.querySelectorAll("nav a").forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + tab));
+        const sections = ["about", "education", "projects"];
+        function markNav(id) {
+            document.querySelectorAll("nav a").forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + id));
         }
-        window.addEventListener("hashchange", showTab);
-        showTab();
+        function showTab(scroll) {
+            const hash = location.hash.slice(1);
+            const writing = hash === "writing";
+            document.querySelectorAll("[data-tab]").forEach(s => s.hidden = writing ? s.dataset.tab !== "writing" : s.dataset.tab !== "about");
+            if (writing) {
+                window.scrollTo(0, 0);
+                markNav("writing");
+                return;
+            }
+            const target = sections.includes(hash) ? hash : "about";
+            markNav(target);
+            if (!scroll) return;
+            if (target === "about") window.scrollTo({ top: 0, behavior: "smooth" });
+            else document.getElementById(target).scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+        function syncNav() {
+            if (location.hash === "#writing") return;
+            let current = "about";
+            for (const id of sections) {
+                const el = document.getElementById(id);
+                if (el.getBoundingClientRect().top <= 120) current = id;
+            }
+            markNav(current);
+        }
+        document.querySelectorAll("nav a").forEach(a => {
+            a.addEventListener("click", (e) => {
+                e.preventDefault();
+                const id = a.getAttribute("href").slice(1);
+                if (location.hash !== "#" + id) history.pushState(null, "", "#" + id);
+                showTab(true);
+            });
+        });
+        window.addEventListener("hashchange", () => showTab(true));
+        window.addEventListener("popstate", () => showTab(true));
+        window.addEventListener("scroll", syncNav, { passive: true });
+        showTab(sections.includes(location.hash.slice(1)));
 
         const thoughtButtons = document.querySelectorAll(".thoughts button");
         const thoughtPanels = document.querySelectorAll(".thought");
