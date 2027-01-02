@@ -19,7 +19,7 @@
             line-height: 1.7;
             max-width: 720px;
             margin: 0 auto;
-            padding: 60px 30px 100px 30px;
+            padding: 48px 30px 100px 30px;
         }
 
         .topbar {
@@ -31,8 +31,8 @@
             align-items: baseline;
             flex-wrap: wrap;
             gap: 8px 20px;
-            margin-bottom: 44px;
-            padding: 16px 0;
+            margin-bottom: 32px;
+            padding: 14px 0;
             background: #f5f4f0;
         }
 
@@ -50,14 +50,20 @@
             cursor: pointer;
         }
 
-        nav a:hover { color: #888; }
+        nav a:hover { color: #666; }
 
         nav a.active {
             text-decoration: none;
             font-weight: bold;
         }
 
-        nav .sep { color: #aaa; }
+        nav .sep { color: #888; }
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 1px solid #1a1a1a;
+            outline-offset: 3px;
+        }
 
         .thoughts {
             display: flex;
@@ -79,52 +85,19 @@
             cursor: pointer;
         }
 
-        .thoughts button:hover { color: #888; }
+        .thoughts button:hover { color: #666; }
 
         .thoughts button.active {
             text-decoration: none;
             font-weight: bold;
         }
 
-        .thoughts .sep { color: #aaa; }
-
         .thought-date {
             font-size: 12px;
-            color: #aaa;
-        }
-
-        .project { margin-bottom: 28px; }
-        .project:last-child { margin-bottom: 0; }
-
-        .project-head {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px 14px;
-            align-items: baseline;
-        }
-
-        .project-title {
-            font-weight: bold;
-        }
-
-        .project-stack {
-            font-size: 12px;
-            color: #aaa;
-        }
-
-        .project-result {
-            font-size: 15px;
-            color: #1a1a1a;
-            margin: 6px 0 0;
-        }
-
-        .project-line {
-            font-size: 13px;
             color: #666;
-            margin: 2px 0 0;
         }
 
-        header { margin-bottom: 40px; }
+        header { margin-bottom: 18px; }
 
         header h1 {
             font-size: 22px;
@@ -133,13 +106,14 @@
             min-height: 28px;
         }
 
-        .section { margin-bottom: 60px; scroll-margin-top: 96px; }
+        .section { margin-bottom: 56px; scroll-margin-top: 96px; }
 
         .section-label {
             font-size: 11px;
+            font-weight: normal;
             text-transform: uppercase;
             letter-spacing: 0.15em;
-            color: #999;
+            color: #666;
             margin-bottom: 20px;
             padding-bottom: 8px;
             border-bottom: 1px solid #ddd;
@@ -153,7 +127,180 @@
             text-underline-offset: 3px;
         }
 
-        a:hover { color: #888; }
+        a:hover { color: #666; }
+
+        .about p:last-child { margin-bottom: 0; }
+
+        .project { margin-bottom: 44px; }
+        .project:last-child { margin-bottom: 0; }
+
+        .project-title {
+            font-size: 15px;
+            font-weight: bold;
+            margin-bottom: 2px;
+        }
+
+        .project-stack {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 10px;
+            white-space: nowrap;
+        }
+
+        .project-question { margin-bottom: 8px; }
+
+        .project-desc { margin-bottom: 14px; }
+
+        .caption {
+            font-size: 12px;
+            color: #666;
+            line-height: 1.55;
+            margin: 8px 0 12px;
+        }
+
+        .project-links {
+            font-size: 13px;
+            margin: 0;
+        }
+
+        .link-group { white-space: nowrap; }
+
+        .project-links button,
+        .trace-controls button {
+            font: inherit;
+            font-size: 13px;
+            background: none;
+            border: none;
+            padding: 0;
+            color: #1a1a1a;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            cursor: pointer;
+        }
+
+        .project-links button:hover,
+        .trace-controls button:hover { color: #666; }
+
+        .project-links button[aria-expanded="true"],
+        .trace-controls button[aria-pressed="true"] {
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .note {
+            margin: 12px 0 0;
+        }
+
+        .note p:last-child { margin-bottom: 0; }
+
+        .bench-wrap {
+            overflow-x: auto;
+            margin: 4px 0 0;
+        }
+
+        .bench {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .bench th,
+        .bench td {
+            padding: 6px 10px 6px 0;
+            text-align: right;
+            font-weight: normal;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .bench td { white-space: nowrap; }
+
+        .bench th { white-space: nowrap; }
+
+        .bench th:first-child,
+        .bench td:first-child {
+            text-align: left;
+            padding-left: 0;
+        }
+
+        .bench th:last-child,
+        .bench td:last-child {
+            padding-right: 0;
+        }
+
+        .bench thead th {
+            color: #555;
+            font-size: 12px;
+            border-bottom: 1px solid #ccc;
+        }
+
+        .bench .emph { font-weight: bold; }
+
+        .bars { margin: 6px 0 10px; }
+
+        .bar-row {
+            display: grid;
+            grid-template-columns: 9.6em minmax(0, 1fr) 5.4em;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+
+        .bar-label { white-space: nowrap; }
+
+        .bar-track {
+            display: block;
+            height: 8px;
+            background: transparent;
+        }
+
+        .bar {
+            display: block;
+            height: 8px;
+            min-width: 2px;
+        }
+
+        .bar-slow { background: #1a1a1a; }
+        .bar-fast { background: #8a8a84; }
+
+        .bar-value {
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .speedup { margin-bottom: 4px; }
+
+        .trace {
+            margin-top: 12px;
+            font-size: 13px;
+            line-height: 1.55;
+        }
+
+        .trace-controls { margin: 8px 0 10px; }
+
+        .trace ol {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 10px;
+        }
+
+        .trace li {
+            display: grid;
+            grid-template-columns: 1.4em 1fr;
+            gap: 8px;
+            padding: 3px 0;
+            border-bottom: 1px solid #e4e2dc;
+        }
+
+        .trace-result {
+            margin: 0;
+            font: inherit;
+            font-size: 13px;
+            line-height: 1.55;
+            white-space: pre;
+            overflow-x: auto;
+        }
 
         .edu-school { font-weight: bold; font-size: 15px; }
         .edu-detail { font-size: 13px; color: #666; margin-top: 2px; }
@@ -167,7 +314,7 @@
 
         .course-group {
             font-size: 11px;
-            color: #999;
+            color: #666;
             letter-spacing: 0.1em;
             text-transform: uppercase;
             margin-bottom: 4px;
@@ -177,20 +324,40 @@
             list-style: none;
             padding: 0;
             font-size: 12px;
-            color: #777;
+            color: #666;
             line-height: 1.45;
-        }
-
-        @media (max-width: 560px) {
-            .course-lists { grid-template-columns: 1fr; gap: 12px; }
         }
 
         .contact {
             font-size: 12px;
-            color: #aaa;
+            color: #666;
         }
 
-        .contact a { color: #888; }
+        .contact a { color: #555; }
+
+        @media (max-width: 560px) {
+            body { padding: 36px 18px 80px 18px; }
+            .section { scroll-margin-top: 148px; }
+            .course-lists { grid-template-columns: 1fr; gap: 12px; }
+            .project-stack { white-space: normal; }
+            .bench { font-size: 12px; }
+            .bench th { white-space: normal; line-height: 1.3; }
+            .bench th, .bench td { padding-right: 8px; }
+            .bar-row {
+                grid-template-columns: 1fr auto;
+                grid-template-areas:
+                    "label value"
+                    "track track";
+                gap: 4px 10px;
+            }
+            .bar-label { grid-area: label; }
+            .bar-value { grid-area: value; }
+            .bar-track { grid-area: track; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+        }
     </style>
 </head>
 <body>
@@ -199,9 +366,9 @@
         <nav>
             <a href="#about">about</a>
             <span class="sep">·</span>
-            <a href="#education">education</a>
-            <span class="sep">·</span>
             <a href="#projects">projects</a>
+            <span class="sep">·</span>
+            <a href="#education">education</a>
             <span class="sep">·</span>
             <a href="#writing">writing</a>
         </nav>
@@ -212,22 +379,131 @@
     </div>
 
     <header>
-        <h1 id="typed-name"></h1>
+        <h1 id="typed-name">Hi, I'm Ryo</h1>
     </header>
 
-    <!-- ABOUT -->
-    <section id="about" data-tab="about" class="section">
-        <div class="section-label">about</div>
+    <section id="about" data-tab="about" class="section about">
         <p>I study computer science and mathematics at the University of Michigan. I'm interested in distributed systems, backend infrastructure, and performance engineering.</p>
-        <p>Previously, I was a software engineer at Efficore and conducted research in machine learning and programming languages at Michigan.</p>
+        <p>I previously interned at Efficore and conducted research in machine learning and programming languages at Michigan.</p>
         <p>I lead external partnerships at <a href="https://www.michigandataconsulting.org/" target="_blank">Michigan Data Consulting</a> and teach introductory physics.</p>
         <p>I speak Japanese and English, enjoy lifting, and have a soft spot for fishkeeping.</p>
-        <p>Reach out at ryoikeda [at] umich [dot] edu.</p>
+        <p>Reach out at <a href="mailto:ryoikeda@umich.edu">ryoikeda [at] umich [dot] edu</a>.</p>
     </section>
 
-    <!-- EDUCATION -->
+    <section id="projects" data-tab="about" class="section">
+        <h2 class="section-label">selected projects</h2>
+
+        <article class="project">
+            <h3 class="project-title">Query Serving Under Load</h3>
+            <p class="project-stack">C++20 · CMake · GitHub Actions</p>
+            <p class="project-question">Why did rejecting more requests help my server finish more on time?</p>
+            <p class="project-desc">I built a query server on top of my relational query engine and tested how it handled bursts of traffic. Surprisingly, shrinking the queue from 64 slots to 4 allowed more requests to finish within their deadlines, even though the server rejected nearly twice as many.</p>
+            <div class="bench-wrap">
+                <table class="bench">
+                    <thead>
+                        <tr>
+                            <th scope="col">Queue capacity</th>
+                            <th scope="col">Short-query p99</th>
+                            <th scope="col">Rejected</th>
+                            <th scope="col">On time</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>64</td>
+                            <td>165.86 ms</td>
+                            <td>16.0%</td>
+                            <td>45.3%</td>
+                        </tr>
+                        <tr>
+                            <td class="emph">4</td>
+                            <td class="emph">25.15 ms</td>
+                            <td>30.6%</td>
+                            <td class="emph">68.8%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="caption">Medians across five trials per configuration. Rejected requests count against the on-time completion rate.</p>
+            <p class="project-links">
+                <button type="button" data-disclose="qs-method" data-label="how I tested it" aria-expanded="false" aria-controls="qs-method">+ how I tested it</button>
+                <span class="link-group">· <a href="https://github.com/ryoikedaa/query-serving-under-load" target="_blank">code</a></span>
+                <span class="link-group">· <a href="https://github.com/ryoikedaa/query-serving-under-load/blob/master/results/overload_summary.txt" target="_blank">benchmark results</a></span>
+            </p>
+            <div id="qs-method" class="note" hidden>
+                <p>I ran two workers against identical synthetic workloads, increasing traffic from 180 to 900 requests per second for 400 milliseconds. Short queries had a 25 ms deadline and long queries had an 80 ms deadline.</p>
+                <p>I measured latency from each request's scheduled arrival, including time spent waiting in the queue. The smaller queue limited how much work could accumulate during the burst, at the cost of turning away more incoming requests.</p>
+                <p>I counted every offered request when measuring on-time completion, including rejected requests.</p>
+            </div>
+        </article>
+
+        <article class="project">
+            <h3 class="project-title">Paxos Failure Replay</h3>
+            <p class="project-stack">Go · Python · GitHub Actions</p>
+            <p class="project-question">A write succeeds, the response gets lost, and the client retries. Does the write happen twice?</p>
+            <p class="project-desc">I built a deterministic simulator for a three-replica Paxos key-value store. By replaying the same sequence of events, I can reproduce failures involving dropped messages, duplicate requests, and replica restarts.</p>
+            <p>Verified reference behavior and reproduced expected failures across 120/120 paired replays covering 12 fault scenarios.</p>
+            <p class="project-links">
+                <button type="button" data-disclose="paxos-replay" data-label="replay a failure" aria-expanded="false" aria-controls="paxos-replay">+ replay a failure</button>
+                <span class="link-group">· <a href="https://github.com/ryoikedaa/paxos-replay" target="_blank">code</a></span>
+                <span class="link-group">· <button type="button" data-disclose="paxos-method" data-label="methodology" aria-expanded="false" aria-controls="paxos-method">+ methodology</button></span>
+            </p>
+            <div id="paxos-replay" class="note trace" hidden>
+                <p class="caption">Illustrative replay of the retry-append-committed test case. This page is not running the Go simulator.</p>
+                <div class="trace-controls">
+                    <button type="button" data-variant="reference" aria-pressed="true">reference implementation</button>
+                    ·
+                    <button type="button" data-variant="faulty" aria-pressed="false">faulty implementation</button>
+                </div>
+                <ol>
+                    <li><span>1</span><span>client c1 sends Append("-x") on key k</span></li>
+                    <li><span>2</span><span>the request commits</span></li>
+                    <li><span>3</span><span>the response is lost</span></li>
+                    <li><span>4</span><span>the client retries the same request</span></li>
+                    <li><span>5</span><span id="paxos-step">the replica returns the saved result</span></li>
+                </ol>
+                <pre class="trace-result" id="paxos-result">stored value    "-x"
+executions      1
+invariant       satisfied</pre>
+            </div>
+            <div id="paxos-method" class="note" hidden>
+                <p>Each test uses a saved JSON event schedule. I run the same schedule against a reference implementation and a deliberately faulty variant, then compare the resulting state and client-visible behavior against the expected outcome. GitHub Actions repeats each of the 12 scenarios ten times.</p>
+            </div>
+        </article>
+
+        <article class="project">
+            <h3 class="project-title">Relational Query Engine</h3>
+            <p class="project-stack">C++20 · CMake · SQLite</p>
+            <p class="project-question">What makes one join algorithm 58 times faster than another?</p>
+            <p class="project-desc">I built an in-memory relational query engine with scans, filters, projections, and two interchangeable join algorithms. I used it to explore how different execution strategies affect performance.</p>
+            <div class="bars" role="img" aria-label="Nested-loop join 73.32 ms, hash join 1.26 ms, shared linear scale from zero">
+                <div class="bar-row">
+                    <span class="bar-label">Nested-loop join</span>
+                    <span class="bar-track"><span class="bar bar-slow" style="width: 100%"></span></span>
+                    <span class="bar-value">73.32 ms</span>
+                </div>
+                <div class="bar-row">
+                    <span class="bar-label">Hash join</span>
+                    <span class="bar-track"><span class="bar bar-fast" style="width: 1.72%"></span></span>
+                    <span class="bar-value">1.26 ms</span>
+                </div>
+            </div>
+            <p class="speedup">58.1× speedup on two 10,000-row tables, including hash-table construction.</p>
+            <p class="caption">Median execution time across 20 trials per algorithm.</p>
+            <p class="project-links">
+                <button type="button" data-disclose="qe-method" data-label="how I verified it" aria-expanded="false" aria-controls="qe-method">+ how I verified it</button>
+                <span class="link-group">· <a href="https://github.com/ryoikedaa/relational-query-engine" target="_blank">code</a></span>
+                <span class="link-group">· <a href="https://raw.githubusercontent.com/ryoikedaa/relational-query-engine/main/results/benchmark_results.txt" target="_blank">benchmark results</a></span>
+            </p>
+            <div id="qe-method" class="note" hidden>
+                <p>I compared the engine's output against SQLite across 24 workloads, varying table sizes, filter selectivity, and join-key distributions. I checked complete rows and duplicate counts, including unmatched keys and many-to-many joins.</p>
+                <p>The benchmark compares the two join implementations on the same input tables and includes the cost of constructing the hash table.</p>
+            </div>
+        </article>
+    </section>
+
     <section id="education" data-tab="about" class="section">
-        <div class="section-label">education</div>
+        <h2 class="section-label">education</h2>
         <div class="edu-school">University of Michigan</div>
         <div class="edu-detail">B.S. Mathematics and Computer Science · 2028</div>
         <div class="course-lists">
@@ -259,50 +535,11 @@
         </div>
     </section>
 
-    <!-- PROJECTS -->
-    <section id="projects" data-tab="about" class="section">
-        <div class="section-label">projects</div>
-
-        <div class="project">
-            <div class="project-head">
-                <span class="project-title">Deterministic Failure Replay for a Paxos Key-Value Store</span>
-                <span class="project-stack">Go · Python · GitHub Actions</span>
-            </div>
-            <p class="project-result">Twelve traces, ten repeats each: 120/120 paired replays.</p>
-            <p class="project-line">An in-process simulator replays a JSON schedule against three Paxos replicas and checks the key-value log.</p>
-            <p class="project-line"><a href="https://github.com/ryoikedaa/paxos-replay" target="_blank">Paxos key-value replay simulator</a></p>
-        </div>
-
-        <div class="project">
-            <div class="project-head">
-                <span class="project-title">Relational Query Engine</span>
-                <span class="project-stack">C++20 · CMake · SQLite</span>
-            </div>
-            <p class="project-result">73.32 ms nested-loop vs. 1.26 ms hash join on two 10,000-row tables.</p>
-            <p class="project-line">An in-memory engine that supports scans, filters, projections, and hash and nested-loop equijoins.</p>
-            <p class="project-line">Both joins were checked against SQLite across 24 workloads, comparing full rows and duplicate counts.</p>
-            <p class="project-line">Medians from 20 Release trials per algorithm, including hash-table construction.</p>
-            <p class="project-line"><a href="https://github.com/ryoikedaa/relational-query-engine" target="_blank">Relational Query Engine on GitHub</a> · <a href="https://raw.githubusercontent.com/ryoikedaa/relational-query-engine/main/results/benchmark_results.txt" target="_blank">raw benchmark results</a></p>
-        </div>
-
-        <div class="project">
-            <div class="project-head">
-                <span class="project-title">Query Serving Under Load</span>
-                <span class="project-stack">C++20 · CMake · GitHub Actions</span>
-            </div>
-            <p class="project-result">25.15 ms vs. 165.86 ms short-query p99 with FIFO queue capacities of 4 and 64.</p>
-            <p class="project-line">Runs scans and joins from my relational query engine on a fixed worker pool. Under the same synthetic burst load, the smaller queue rejected 30.6% of requests versus 16.0% for the larger queue, while completing 68.8% of offered requests within their latency budgets versus 45.3%.</p>
-            <p class="project-line">Local synthetic-load medians from five trials per queue.</p>
-            <p class="project-line"><a href="https://github.com/ryoikedaa/query-serving-under-load" target="_blank">Query Serving Under Load on GitHub</a> · <a href="https://github.com/ryoikedaa/query-serving-under-load/blob/master/results/overload_summary.txt" target="_blank">benchmark results</a></p>
-        </div>
-    </section>
-
-    <!-- WRITING -->
     <!-- Another thought: copy a button and a .thought block, and give them the same data-thought name. -->
-    <section data-tab="writing" class="section">
-        <div class="section-label">writing</div>
+    <section id="writing" data-tab="writing" class="section">
+        <h2 class="section-label">writing</h2>
         <div class="thoughts">
-            <button type="button" data-thought="riemann">certainty came first</button>
+            <button type="button" data-thought="riemann" data-slug="certainty-came-first">certainty came first</button>
             <span class="thought-date">12/13/2026</span>
         </div>
         <div class="thought" data-thought="riemann" hidden>
@@ -316,67 +553,135 @@
     </section>
 
     <script>
-        const name = "Hi, I'm Ryo";
+        const greeting = "Hi, I'm Ryo";
         const nameEl = document.getElementById("typed-name");
-        let i = 0;
-        function typeName() {
-            if (i < name.length) {
-                nameEl.textContent += name.charAt(i++);
-                setTimeout(typeName, 120);
-            }
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!reduceMotion) {
+            nameEl.textContent = "";
+            let i = 0;
+            (function typeName() {
+                if (i < greeting.length) {
+                    nameEl.textContent += greeting.charAt(i++);
+                    setTimeout(typeName, 120);
+                }
+            })();
         }
 
-        typeName();
+        const sections = ["about", "projects", "education"];
+        const writingSlug = "certainty-came-first";
 
-        const sections = ["about", "education", "projects"];
         function markNav(id) {
             document.querySelectorAll("nav a").forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + id));
         }
-        function showTab(scroll) {
+
+        function setThought(open) {
+            const button = document.querySelector(".thoughts button");
+            const panel = document.querySelector(".thought");
+            button.classList.toggle("active", open);
+            panel.hidden = !open;
+        }
+
+        function parseRoute() {
             const hash = location.hash.slice(1);
-            const writing = hash === "writing";
-            document.querySelectorAll("[data-tab]").forEach(s => s.hidden = writing ? s.dataset.tab !== "writing" : s.dataset.tab !== "about");
+            if (hash === "writing" || hash === "writing/" + writingSlug) {
+                return { view: "writing", article: hash === "writing/" + writingSlug, section: "writing" };
+            }
+            if (sections.includes(hash)) return { view: "about", article: false, section: hash };
+            return { view: "about", article: false, section: "about" };
+        }
+
+        function scrollBehavior() {
+            return reduceMotion ? "auto" : "smooth";
+        }
+
+        function showRoute(scroll) {
+            const route = parseRoute();
+            const writing = route.view === "writing";
+            document.querySelectorAll("[data-tab]").forEach(s => {
+                s.hidden = writing ? s.dataset.tab !== "writing" : s.dataset.tab !== "about";
+            });
             if (writing) {
+                setThought(route.article);
                 window.scrollTo(0, 0);
                 markNav("writing");
                 return;
             }
-            const target = sections.includes(hash) ? hash : "about";
-            markNav(target);
+            setThought(false);
+            markNav(route.section);
             if (!scroll) return;
-            if (target === "about") window.scrollTo({ top: 0, behavior: "smooth" });
-            else document.getElementById(target).scrollIntoView({ behavior: "smooth", block: "start" });
+            if (route.section === "about") window.scrollTo({ top: 0, behavior: scrollBehavior() });
+            else document.getElementById(route.section).scrollIntoView({ behavior: scrollBehavior(), block: "start" });
         }
+
         function syncNav() {
-            if (location.hash === "#writing") return;
+            if (parseRoute().view === "writing") return;
+            const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+            if (atBottom) {
+                markNav("education");
+                return;
+            }
             let current = "about";
+            const threshold = document.querySelector(".topbar").getBoundingClientRect().bottom + 60;
             for (const id of sections) {
                 const el = document.getElementById(id);
-                if (el.getBoundingClientRect().top <= 120) current = id;
+                if (el.getBoundingClientRect().top <= threshold) current = id;
             }
             markNav(current);
         }
+
         document.querySelectorAll("nav a").forEach(a => {
             a.addEventListener("click", (e) => {
                 e.preventDefault();
                 const id = a.getAttribute("href").slice(1);
                 if (location.hash !== "#" + id) history.pushState(null, "", "#" + id);
-                showTab(true);
+                showRoute(true);
             });
         });
-        window.addEventListener("hashchange", () => showTab(true));
-        window.addEventListener("popstate", () => showTab(true));
-        window.addEventListener("scroll", syncNav, { passive: true });
-        showTab(sections.includes(location.hash.slice(1)));
 
-        const thoughtButtons = document.querySelectorAll(".thoughts button");
-        const thoughtPanels = document.querySelectorAll(".thought");
-        function showThought(id) {
-            const open = [...thoughtButtons].some(b => b.classList.contains("active") && b.dataset.thought === id);
-            thoughtButtons.forEach(b => b.classList.toggle("active", !open && b.dataset.thought === id));
-            thoughtPanels.forEach(p => { p.hidden = open || p.dataset.thought !== id; });
-        }
-        thoughtButtons.forEach(b => b.addEventListener("click", () => showThought(b.dataset.thought)));
+        window.addEventListener("hashchange", () => showRoute(true));
+        window.addEventListener("popstate", () => showRoute(true));
+        window.addEventListener("scroll", syncNav, { passive: true });
+        showRoute(sections.includes(location.hash.slice(1)) || location.hash.indexOf("#writing") === 0);
+
+        document.querySelector(".thoughts button").addEventListener("click", () => {
+            const open = document.querySelector(".thought").hidden;
+            const next = open ? "#writing/" + writingSlug : "#writing";
+            if (location.hash !== next) history.pushState(null, "", next);
+            showRoute(false);
+        });
+
+        document.querySelectorAll("[data-disclose]").forEach(button => {
+            button.addEventListener("click", () => {
+                const panel = document.getElementById(button.getAttribute("aria-controls"));
+                const open = button.getAttribute("aria-expanded") === "true";
+                button.setAttribute("aria-expanded", open ? "false" : "true");
+                panel.hidden = open;
+                button.textContent = (open ? "+ " : "− ") + button.dataset.label;
+            });
+        });
+
+        const paxosStep = document.getElementById("paxos-step");
+        const paxosResult = document.getElementById("paxos-result");
+        const paxosVariants = {
+            reference: {
+                step: "the replica returns the saved result",
+                result: 'stored value    "-x"\nexecutions      1\ninvariant       satisfied'
+            },
+            faulty: {
+                step: "the replica executes the append again",
+                result: 'stored value    "-x-x"\nexecutions      2\ninvariant       violated'
+            }
+        };
+        document.querySelectorAll("[data-variant]").forEach(button => {
+            button.addEventListener("click", () => {
+                const variant = paxosVariants[button.dataset.variant];
+                document.querySelectorAll("[data-variant]").forEach(b => {
+                    b.setAttribute("aria-pressed", b === button ? "true" : "false");
+                });
+                paxosStep.textContent = variant.step;
+                paxosResult.textContent = variant.result;
+            });
+        });
     </script>
 
 </body>
